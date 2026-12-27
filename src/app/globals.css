@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+/* Palette comes from the Tekno logo: oxblood, burnt orange, warm white. */
+@theme {
+  --color-paper: #fcf8f2;
+  --color-sand: #f5ebde;
+  --color-blush: #f7e0d0;
+  --color-peach: #efc09d;
+  --color-ember: #a5311a;
+  --color-ember-dark: #862513;
+  --color-glow: #e27a45;
+  --color-ox: #431212;
+  --color-ox-deep: #2a0a0b;
+  --color-ink: #2b1512;
+  --color-muted: #6d5249;
+  --color-line: #e8d9c9;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-nav: 68rem;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: white;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-glow);
+    outline-offset: 3px;
+    border-radius: 0.75rem;
+  }
+  button,
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  .h1 {
+    font-size: clamp(2.7rem, 6.4vw, 5.6rem);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+  .h2 {
+    font-size: clamp(2.1rem, 4.4vw, 3.75rem);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+  }
+  .h3 {
+    font-size: clamp(1.35rem, 2vw, 1.65rem);
+  }
+  .lead {
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 999px;
+    font-weight: 650;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      box-shadow 0.25s,
+      transform 0.25s;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    background: var(--color-ember);
+    color: white;
+    box-shadow: 0 14px 30px -14px rgb(165 49 26 / 0.75);
+  }
+  .btn-primary:hover {
+    background: var(--color-ember-dark);
+  }
+  .btn-soft {
+    background: rgb(67 18 18 / 0.07);
+    color: var(--color-ox);
+  }
+  .btn-soft:hover {
+    background: rgb(67 18 18 / 0.13);
+  }
+  .btn-light {
+    background: var(--color-paper);
+    color: var(--color-ox);
+  }
+  .btn-light:hover {
+    background: var(--color-blush);
+  }
+  .btn[disabled] {
+    opacity: 0.65;
+    cursor: progress;
+  }
+
+  .tlink {
+    font-weight: 650;
+    color: var(--color-ember);
+    text-decoration: underline;
+    text-decoration-color: rgb(165 49 26 / 0.3);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s;
+  }
+  .tlink:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Soft organic shapes that hold product pictures */
+  .blob {
+    position: absolute;
+    inset: 9% 6% 5%;
+    transition: border-radius 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .blob-0 { border-radius: 61% 39% 47% 53% / 55% 48% 52% 45%; background: linear-gradient(150deg, #f9e7d8, #f3cdb2); }
+  .blob-1 { border-radius: 42% 58% 60% 40% / 52% 43% 57% 48%; background: linear-gradient(200deg, #f7ebdd, #ecd6bd); }
+  .blob-2 { border-radius: 55% 45% 38% 62% / 44% 58% 42% 56%; background: linear-gradient(170deg, #f8ddd0, #ecb79a); }
+  .group:hover .blob-0 { border-radius: 46% 54% 58% 42% / 48% 57% 43% 52%; }
+  .group:hover .blob-1 { border-radius: 58% 42% 45% 55% / 45% 55% 45% 55%; }
+  .group:hover .blob-2 { border-radius: 43% 57% 56% 44% / 57% 44% 56% 43%; }
+
+  /* Large pictures get one sweeping corner instead of a frame */
+  .sweep-l { border-radius: 2.5rem 2.5rem 2.5rem clamp(6rem, 18vw, 16rem); }
+  .sweep-r { border-radius: 2.5rem clamp(6rem, 18vw, 16rem) 2.5rem 2.5rem; }
+
+  /* Forms */
+  .field {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1.15rem;
+    border-radius: 1.15rem;
+    border: 1.5px solid #dcc8b5;
+    background: #fffdfa;
+    color: var(--color-ink);
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field::placeholder { color: #8b7167; }
+  .field:hover { border-color: #c9ab92; }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-ember);
+    box-shadow: 0 0 0 4px rgb(226 122 69 / 0.28);
+  }
+  .field[aria-invalid="true"] { border-color: #b3261e; background: #fff6f3; }
+  select.field {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23431212' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1.5 1.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.15rem center;
+  }
+  textarea.field { min-height: 7rem; resize: vertical; }
+
+  .prose-t h2 { font-size: 1.7rem; margin-top: 3rem; margin-bottom: 0.8rem; }
+  .prose-t p, .prose-t ul { margin-bottom: 1rem; color: #4d352e; }
+  .prose-t ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-t li { margin-bottom: 0.4rem; }
+  .prose-t li::marker { color: var(--color-ember); }
+}
+
+/* Brand banner */
+.marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: drift 75s linear infinite; }
+.marquee-rev .marquee-track { animation-direction: reverse; animation-duration: 85s; }
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.brands-paused .marquee-track { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.logo-img { filter: grayscale(1) sepia(0.3); opacity: 0.8; transition: filter 0.35s, opacity 0.35s; }
+a:hover > .logo-img, a:focus-visible > .logo-img { filter: none; opacity: 1; }
+
+/* Orders travelling along the map */
+.flow { stroke-dasharray: 90 460; animation: flow 5.5s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 550; } to { stroke-dashoffset: 0; } }
+
+.menu-panel { animation: menu 0.22s ease-out; }
+@keyframes menu { from { opacity: 0; transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .hero-copy > * { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .hero-copy > *:nth-child(2) { animation-delay: 0.08s; }
+  .hero-copy > *:nth-child(3) { animation-delay: 0.16s; }
+  .hero-pic { animation: arrive 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  @keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+  @keyframes arrive { from { opacity: 0; transform: translateX(3%); } }
+  @supports (animation-timeline: view()) {
+    .drift-in { animation: drift-in linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    @keyframes drift-in { from { transform: translateY(46px); } }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; }
+  .marquee { mask-image: none; }
+  .marquee-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+  .marquee-copy, .marquee-pause { display: none !important; }
+  .flow { animation: none; stroke-dasharray: none; }
+  .menu-panel { animation: none; }
+}
