@@ -21,7 +21,7 @@ function Row({ items, reverse }: { items: Brand[]; reverse?: boolean }) {
   );
   return (
     <div className={`marquee ${reverse ? "marquee-rev" : ""}`}>
-      <div className="marquee-track">
+      <div className="marquee-track relative">
         {set(false)}
         {set(true)}
       </div>

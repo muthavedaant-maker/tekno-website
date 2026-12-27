@@ -25,9 +25,9 @@ export function ProductShelf({ items }: { items: Product[] }) {
           <button type="button" onClick={() => move(1)} aria-label="Next products" className={arrow}><svg aria-hidden width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M1.5 8h17M12 1.5c.5 3.5 3 6 6.5 6.5-3.5.5-6 3-6.5 6.5" /></svg></button>
         </div>
       </div>
-      <ul ref={ref} className="mt-8 flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-pl-[max(1.25rem,calc((100vw-82rem)/2+3rem))] px-[max(1.25rem,calc((100vw-82rem)/2+3rem))] pb-6 [scrollbar-width:none]">
+      <ul ref={ref} className="relative mt-8 flex snap-x snap-mandatory gap-8 overflow-x-auto scroll-pl-[max(1.25rem,calc((100vw-82rem)/2+3rem))] px-[max(1.25rem,calc((100vw-82rem)/2+3rem))] pb-6 [scrollbar-width:none]">
         {items.map((p, i) => (
-          <li key={p.slug} className="group w-[min(78vw,23rem)] shrink-0 snap-start">
+          <li key={p.slug} className="group relative w-[min(78vw,23rem)] shrink-0 snap-start">
             <Floating src={p.image} alt={p.imageAlt} tone={i + 1} sizes="23rem" />
             <h3 className="mt-5 text-[1.45rem] text-ox"><Link href={`/products/${p.slug}`} className="hover:text-ember">{p.name}</Link></h3>
             <p className="mt-2 text-muted">{p.line}</p>

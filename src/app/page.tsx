@@ -42,7 +42,7 @@ export default function Home() {
             <Link href="/products" className="btn btn-soft">Explore Products</Link>
           </div>
         </div>
-        <Image src="/img/hero.webp" alt="Illustration of servers, a graphics card and drives, with a ribbon of orange network cables sweeping across the page" width={2560} height={1463} preload sizes="(min-width: 1024px) 100vw, 170vw" className="hero-pic -z-10 -mt-[13vw] ml-[-62vw] w-[165vw] max-w-none sm:-mt-[30vw] lg:absolute lg:right-0 lg:bottom-0 lg:mt-0 lg:ml-0 lg:w-full" />
+        <Image src="/img/hero.webp" alt="Illustration of servers, a graphics card and drives, with a ribbon of orange network cables sweeping across the page" width={2560} height={1463} preload sizes="(min-width: 1024px) 100vw, 170vw" className="hero-pic -z-10 -mt-[11vw] ml-[-62vw] w-[165vw] max-w-none lg:absolute lg:right-0 lg:bottom-0 lg:mt-0 lg:ml-0 lg:w-full" />
       </section>
 
       <section aria-label="Why buyers choose Tekno" className="wrap relative z-10 mt-6 lg:mt-2">
@@ -80,7 +80,7 @@ export default function Home() {
 
       <section aria-labelledby="why-heading" className="relative mt-24 overflow-clip lg:mt-28">
         <Image src="/img/ribbon-a.webp" alt="" width={2200} height={931} sizes="(min-width: 1024px) 100vw, 60rem" className="ml-[50%] w-full min-w-[60rem] max-w-none -translate-x-1/2" />
-        <div className="wrap relative -mt-[4vw]">
+        <div className="wrap relative mt-2 lg:-mt-[4vw]">
           <h2 id="why-heading" className="h2 max-w-3xl text-ox">Why buyers bring us the hard lists</h2>
           <ul className="mt-12 grid gap-x-12 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
             {why.map((w) => (
