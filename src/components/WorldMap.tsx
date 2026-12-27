@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/site";
 
 const from = [315, 238] as const;
 const places = [
@@ -13,7 +14,7 @@ export function WorldMap() {
   return (
     <div className="overflow-clip sm:overflow-visible">
       <div className="relative ml-[-25%] w-[134%] sm:ml-0 sm:w-full">
-        <Image src="/img/world.svg" alt="" width={1200} height={560} unoptimized className="w-full" />
+        <Image src={asset("/img/world.svg")} alt="" width={1200} height={560} unoptimized className="w-full" />
         <svg role="img" aria-label="Map linking the United States with India, Singapore and Taiwan" viewBox="0 0 1200 560" className="absolute inset-0 w-full" fill="none" strokeLinecap="round">
           {places.map((p) =>
             ramp.map((c, i) => {

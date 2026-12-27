@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { site } from "@/lib/site";
+import { site, staticSite } from "@/lib/site";
 import "./globals.css";
 
 const manrope = localFont({ src: "../fonts/manrope-latin-wght-normal.woff2", variable: "--font-manrope", weight: "200 800", display: "swap" });
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   title: { default: "Tekno Sales Corp | Global technology sourcing", template: "%s | Tekno Sales Corp" },
   description: site.description,
   openGraph: { siteName: site.name, type: "website", locale: "en_US", images: [{ url: "/img/share.jpg", width: 1200, height: 630, alt: "Tekno Sales Corp" }] },
+  // The GitHub Pages copy is temporary, so search engines should wait for the real domain.
+  robots: staticSite ? { index: false } : undefined,
   twitter: { card: "summary_large_image" },
 };
 

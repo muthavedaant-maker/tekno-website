@@ -14,4 +14,10 @@ export const site = {
   ],
 } as const;
 
+/** True in the GitHub Pages build, which has no server to receive forms. */
+export const staticSite = Boolean(process.env.NEXT_PUBLIC_STATIC_SITE);
+
+/** Address of a file in public/, for hosts that serve the site from a subfolder. */
+export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 export const telHref = (phone: string) => `tel:+1${phone.replace(/\D/g, "")}`;

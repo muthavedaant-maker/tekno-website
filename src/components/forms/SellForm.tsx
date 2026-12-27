@@ -3,8 +3,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { matchCondition, parseList } from "@/lib/parse-list";
 import { inventorySchema, stockConditions } from "@/lib/schema";
-import { Area, Cross, ErrorSummary, Files, Select, Success, Text, Trap, Turnstile } from "./parts";
-import { useIntake } from "./useIntake";
+import { staticSite } from "@/lib/site";
+import { Area, Cross, EmailHandoff, ErrorSummary, Files, Select, Success, Text, Trap, Turnstile } from "./parts";
+import { formTarget, useIntake } from "./useIntake";
 
 type Row = { id: number; manufacturer: string; part: string; quantity: string; condition: string; askingPrice: string; warranty: string; available: string };
 let n = 0;
@@ -18,6 +19,7 @@ export function SellForm() {
   const [files, setFiles] = useState<File[]>([]);
   const [note, setNote] = useState("");
   const f = useIntake({ endpoint: "/api/inventory", schema: inventorySchema, onSaved: () => { setD(blank); setRows([newRow()]); setFiles([]); setNote(""); } });
+  if (f.email) return <EmailHandoff email={f.email} onEdit={f.edit} />;
   if (f.done) return <Success seller reference={f.done.reference} onReset={f.reset} />;
 
   const set = (k: keyof typeof blank) => (e: { target: { value: string } }) => setD((x) => ({ ...x, [k]: e.target.value }));
@@ -33,7 +35,7 @@ export function SellForm() {
   const heading = "mb-6 text-[1.75rem] text-ox";
 
   return (
-    <form noValidate method="post" action="/api/inventory" onSubmit={(e) => f.submit(e, { ...d, form: "inventory", items: sent.map(({ id, ...r }) => (void id, r)) } as { items: unknown[] }, files)} className="space-y-14">
+    <form noValidate {...formTarget("/api/inventory")} onSubmit={(e) => f.submit(e, { ...d, form: "inventory", items: sent.map(({ id, ...r }) => (void id, r)) } as { items: unknown[] }, files)} className="space-y-14">
       <ErrorSummary message={f.message} count={Object.keys(f.errors).length} />
       <section aria-labelledby="sell-items">
         <h2 id="sell-items" className={heading}>What do you have?</h2>
@@ -76,7 +78,7 @@ export function SellForm() {
       <div className="space-y-5">
         <Trap />
         <Turnstile attempt={f.attempt} />
-        <button type="submit" disabled={f.sending} className="btn btn-primary !min-h-15 !px-9 text-lg">{f.sending ? "Sending" : "Submit your inventory"}</button>
+        <button type="submit" disabled={f.sending} className="btn btn-primary !min-h-15 !px-9 text-lg">{f.sending ? "Sending" : staticSite ? "Continue by email" : "Submit your inventory"}</button>
         <p className="max-w-xl text-[0.95rem] text-muted">Your list goes to our purchasing team only, and access to your files is restricted. See our <Link href="/privacy" className="underline underline-offset-4 hover:text-ember">privacy policy</Link>.</p>
       </div>
     </form>

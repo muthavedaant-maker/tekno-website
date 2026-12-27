@@ -2,9 +2,10 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { rfqSchema } from "@/lib/schema";
+import { staticSite } from "@/lib/site";
 import { blankDraft, carriedFiles, carryFiles, newRow, readDraft, toPayload, writeDraft, type Draft } from "./draft";
-import { Area, ErrorSummary, Files, Success, Text, Trap, Turnstile } from "./parts";
-import { useHydrated, useIntake } from "./useIntake";
+import { Area, EmailHandoff, ErrorSummary, Files, Success, Text, Trap, Turnstile } from "./parts";
+import { formTarget, useHydrated, useIntake } from "./useIntake";
 
 export function QuickQuote() {
   const ready = useHydrated();
@@ -17,13 +18,14 @@ function Form({ start, live }: { start: () => Draft; live: boolean }) {
   const f = useIntake({ endpoint: "/api/rfq", schema: rfqSchema, onSaved: () => { writeDraft(null); carryFiles([]); setD(blankDraft()); setFiles([]); } });
   useEffect(() => { if (live) { writeDraft(d); carryFiles(files); } }, [d, files, live]);
 
+  if (f.email) return <EmailHandoff email={f.email} onEdit={f.edit} />;
   if (f.done) return <Success reference={f.done.reference} onReset={f.reset} />;
   const set = (k: keyof Draft) => (e: { target: { value: string } }) => setD({ ...d, [k]: e.target.value });
   const first = d.items[0];
   const setFirst = (patch: object) => setD({ ...d, items: [{ ...first, ...patch }, ...d.items.slice(1)] });
 
   return (
-    <form noValidate method="post" action="/api/rfq" onSubmit={(e) => f.submit(e, toPayload(d, "short"), files)} className="space-y-5">
+    <form noValidate {...formTarget("/api/rfq")} onSubmit={(e) => f.submit(e, toPayload(d, "short"), files)} className="space-y-5">
       <ErrorSummary message={f.message} count={Object.keys(f.errors).length} />
       <div className="grid gap-5 sm:grid-cols-2">
         <Text label="Name" name="name" required autoComplete="name" value={d.name} onChange={set("name")} error={f.errors.name} />
@@ -46,7 +48,7 @@ function Form({ start, live }: { start: () => Draft; live: boolean }) {
       <Trap />
       <Turnstile attempt={f.attempt} />
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button type="submit" disabled={f.sending} className="btn btn-primary">{f.sending ? "Sending" : "Request a Quote"}</button>
+        <button type="submit" disabled={f.sending} className="btn btn-primary">{f.sending ? "Sending" : staticSite ? "Continue by email" : "Request a Quote"}</button>
         <Link href="/request-a-quote" className="tlink">Add more items in the full form</Link>
       </div>
       <p className="text-[0.92rem] text-muted">We use these details only to answer your request. See our <Link href="/privacy" className="underline underline-offset-4 hover:text-ember">privacy policy</Link>.</p>

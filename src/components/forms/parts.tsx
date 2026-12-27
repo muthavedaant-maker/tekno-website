@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { ACCEPT, checkFiles } from "@/lib/files";
+import type { RequestEmail } from "@/lib/request-email";
+import { site } from "@/lib/site";
 
 type Common = { label: string; name: string; error?: string; hint?: string; required?: boolean; className?: string };
 const ids = (id: string, error?: string, hint?: string) => [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ") || undefined;
@@ -151,6 +153,31 @@ export function Success({ reference, seller, onReset }: { reference: string | nu
         We received your request{reference && <> <strong className="whitespace-nowrap text-ox">{reference}</strong></>}. A Tekno representative will contact you about {seller ? "your inventory" : "pricing, availability"} and next steps.
       </p>
       <button type="button" onClick={onReset} className="btn btn-soft mt-7">{seller ? "Submit more inventory" : "Send another request"}</button>
+    </div>
+  );
+}
+
+/** Shown where the site has no server: the visitor sends the request from their own mailbox. */
+export function EmailHandoff({ email, onEdit }: { email: RequestEmail; onEdit: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [copied, setCopied] = useState("");
+  useEffect(() => { ref.current?.focus(); ref.current?.scrollIntoView({ block: "center" }); }, []);
+  const copy = () => navigator.clipboard.writeText(email.body).then(() => setCopied("Copied."), () => setCopied("Copying is blocked in this browser. Select the text below instead."));
+  return (
+    <div ref={ref} tabIndex={-1} className="py-6 !outline-none">
+      <h2 className="h2 text-ox">One last step: send it.</h2>
+      <p className="lead mt-4 max-w-xl">
+        Your request is ready but has not been sent yet. Open it in your email app and press send, or copy it into an email to <a className="tlink" href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      {email.long && <p className="mt-4 max-w-xl font-semibold text-ember">This list is too long to fill in for you. Copy the request first, then paste it into the email.</p>}
+      {email.files.length > 0 && <p className="mt-4 max-w-xl font-semibold text-ember">Please attach {email.files.join(", ")} to the email yourself.</p>}
+      <div className="mt-7 flex flex-wrap items-center gap-3">
+        <a href={email.href} className="btn btn-primary">Open in my email app</a>
+        <button type="button" onClick={copy} className="btn btn-soft">Copy my request</button>
+        <button type="button" onClick={onEdit} className="min-h-11 px-3 font-semibold text-muted hover:text-ember">Go back and edit</button>
+      </div>
+      <p role="status" className="mt-3 min-h-6 text-muted">{copied}</p>
+      <pre tabIndex={0} aria-label="Your request" className="mt-3 max-h-80 overflow-auto rounded-[1.75rem] bg-sand p-6 font-sans text-[0.95rem] whitespace-pre-wrap">{email.body}</pre>
     </div>
   );
 }

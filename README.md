@@ -16,13 +16,19 @@ npm run lint
 
 Without any accounts, form submissions are written to `.data/` on your computer. A production build refuses submissions until storage is set up, so no request is ever confirmed without being saved.
 
-## Go live
+## GitHub Pages (temporary home)
+
+Every push to `main` builds a static copy and publishes it to <https://muthavedaant-maker.github.io/tekno-website/>. The repository needs Settings > Pages > Source set to "GitHub Actions".
+
+GitHub Pages has no server, so the forms check the entries, then prepare an email the visitor sends to the sales address. Nothing is stored and nobody is told a request was received. This copy asks search engines not to list it. To build it yourself, run `npm run build:static`, which writes to `out/`.
+
+## Go live with the full backend
 
 1. **Supabase**: create a project and run `supabase/migrations/0001_intake.sql` in the SQL editor. It creates the RFQ and inventory tables, reference numbers and a private file bucket.
 2. **Resend**: verify `teknoinc.com` and create an API key. Hostinger mailboxes keep working.
 3. **Vercel**: import this repository and add the variables from `.env.example`.
 4. **Optional**: Cloudflare Turnstile for spam, and a webhook (n8n or Zoho) that creates the CRM record.
-5. Send one test through each form, then point the domain at Vercel.
+5. Send one test through each form, then point the domain at Vercel and delete `.github/workflows/pages.yml`.
 
 ## Where things are
 

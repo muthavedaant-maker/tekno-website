@@ -3,9 +3,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { matchCondition, parseList } from "@/lib/parse-list";
 import { conditions, currencies, customerTypes, rfqSchema } from "@/lib/schema";
+import { staticSite } from "@/lib/site";
 import { blankDraft, carriedFiles, carryFiles, newRow, readDraft, toPayload, writeDraft, type Draft, type Row } from "./draft";
-import { Area, Cross, ErrorSummary, Files, Select, Success, Text, Trap, Turnstile } from "./parts";
-import { useHydrated, useIntake } from "./useIntake";
+import { Area, Cross, EmailHandoff, ErrorSummary, Files, Select, Success, Text, Trap, Turnstile } from "./parts";
+import { formTarget, useHydrated, useIntake } from "./useIntake";
 
 export function RfqForm() {
   const ready = useHydrated();
@@ -20,6 +21,7 @@ function Form({ start, live }: { start: () => Draft; live: boolean }) {
   const f = useIntake({ endpoint: "/api/rfq", schema: rfqSchema, onSaved: () => { writeDraft(null); carryFiles([]); setD(blankDraft()); setFiles([]); setNote(""); } });
   useEffect(() => { if (live) { writeDraft(d); carryFiles(files); } }, [d, files, live]);
 
+  if (f.email) return <EmailHandoff email={f.email} onEdit={f.edit} />;
   if (f.done) return <Success reference={f.done.reference} onReset={f.reset} />;
   const set = (k: keyof Draft) => (e: { target: { value: string } }) => setD((x) => ({ ...x, [k]: e.target.value }));
   const pick = (k: keyof Draft) => (v: string) => setD((x) => ({ ...x, [k]: v }));
@@ -40,7 +42,7 @@ function Form({ start, live }: { start: () => Draft; live: boolean }) {
   const heading = "mb-6 text-[1.75rem] text-ox";
 
   return (
-    <form noValidate method="post" action="/api/rfq" onSubmit={(e) => f.submit(e, toPayload(d, "full"), files)} className="space-y-14">
+    <form noValidate {...formTarget("/api/rfq")} onSubmit={(e) => f.submit(e, toPayload(d, "full"), files)} className="space-y-14">
       <ErrorSummary message={f.message} count={Object.keys(f.errors).length} />
 
       <section aria-labelledby="rfq-items">
@@ -111,7 +113,7 @@ function Form({ start, live }: { start: () => Draft; live: boolean }) {
       <div className="space-y-5">
         <Trap />
         <Turnstile attempt={f.attempt} />
-        <button type="submit" disabled={f.sending} className="btn btn-primary !min-h-15 !px-9 text-lg">{f.sending ? "Sending" : "Send my request"}</button>
+        <button type="submit" disabled={f.sending} className="btn btn-primary !min-h-15 !px-9 text-lg">{f.sending ? "Sending" : staticSite ? "Continue by email" : "Send my request"}</button>
         <p className="max-w-xl text-[0.95rem] text-muted">We use these details only to answer your request, and access to your files is restricted. See our <Link href="/privacy" className="underline underline-offset-4 hover:text-ember">privacy policy</Link>.</p>
       </div>
     </form>

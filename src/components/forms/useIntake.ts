@@ -3,7 +3,8 @@ import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import type { z } from "zod";
 import { checkFiles } from "@/lib/files";
 import { fieldErrors } from "@/lib/schema";
-import { site } from "@/lib/site";
+import { requestEmail, type RequestEmail } from "@/lib/request-email";
+import { site, staticSite } from "@/lib/site";
 
 const never = () => () => {};
 /** False while the server's HTML is taking over, true afterwards */
@@ -11,12 +12,17 @@ export const useHydrated = () => useSyncExternalStore(never, () => true, () => f
 
 type Options = { endpoint: string; schema: z.ZodType; onSaved?: () => void };
 
+/** Where the browser sends a form if JavaScript has not loaded */
+export const formTarget = (endpoint: string) =>
+  staticSite ? { method: "post", action: `mailto:${site.email}`, encType: "text/plain" } : { method: "post", action: endpoint };
+
 export function useIntake({ endpoint, schema, onSaved }: Options) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [message, setMessage] = useState("");
   const [sending, setSending] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [done, setDone] = useState<{ reference: string | null } | null>(null);
+  const [email, setEmail] = useState<RequestEmail | null>(null);
   const busy = useRef(false);
   // One key per request, so a double click or a retry never creates a second record.
   const submission = useRef<string | null>(null);
@@ -41,6 +47,12 @@ export function useIntake({ endpoint, schema, onSaved }: Options) {
     if (fileProblem) found.files = fileProblem;
     if (!payload.items.length && !files.length) found["items.0.part"] = "Enter a product or part number, or attach a list.";
     if (Object.keys(found).length) return show(form, found, "Please check the highlighted fields.");
+
+    if (staticSite) {
+      setErrors({});
+      setMessage("");
+      return setEmail(requestEmail(parsed.data as Record<string, unknown>, files.map((f) => f.name)));
+    }
 
     busy.current = true;
     setSending(true);
@@ -72,5 +84,5 @@ export function useIntake({ endpoint, schema, onSaved }: Options) {
     }
   }
 
-  return { errors, message, sending, attempt, done, reset: () => setDone(null), submit };
+  return { errors, message, sending, attempt, done, email, edit: () => setEmail(null), reset: () => setDone(null), submit };
 }
