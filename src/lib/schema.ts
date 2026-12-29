@@ -2,8 +2,6 @@ import { z } from "zod";
 
 export const conditions = ["Any acceptable condition", "Factory sealed", "New open box", "Used", "Refurbished"] as const;
 export const stockConditions = ["Factory sealed", "New open box", "Used", "Refurbished", "Decommissioned", "Mixed"] as const;
-export const customerTypes = ["Data center or cloud provider", "System integrator", "Reseller or wholesaler", "Retailer", "Enterprise", "Managed service provider", "Other"] as const;
-export const currencies = ["USD", "EUR", "GBP", "INR", "SGD", "TWD", "AED"] as const;
 
 const text = (max = 200) => z.string().trim().max(max, `Keep this under ${max} characters.`);
 const need = (msg: string, max = 200) => text(max).min(1, msg);
@@ -16,39 +14,25 @@ const contact = {
   name: need("Enter your name.", 120),
   company: need("Enter your company name.", 160),
   email: z.email("Enter a valid business email.").max(200),
-  country: need("Enter your country.", 80),
 };
 
-export const rfqItem = z.object({
-  manufacturer: optional(120),
-  part: need("Enter a product or part number.", 240),
-  quantity,
-  condition: z.enum(conditions).default(conditions[0]),
-  targetPrice: price,
-});
-
-const rfqBase = {
+export const rfqSchema = z.object({
+  form: z.literal("rfq"),
   ...contact,
   phone: optional(40),
-  whatsapp: optional(40),
-  website: optional(200),
-  customerType: z.union([z.literal(""), z.enum(customerTypes)]).optional().default(""),
-  endUse: optional(1000),
-  neededBy: date,
-  substitutes: z.union([z.literal(""), z.literal("Yes"), z.literal("No"), z.literal("Ask me first")]).optional().default(""),
-  currency: z.enum(currencies).default("USD"),
-  notes: optional(4000),
-};
-
-/** A purchasing list may stand in for typed rows, so rows are optional only when a file is attached. */
-export const rfqSchema = z.discriminatedUnion("form", [
-  z.object({ form: z.literal("short"), ...rfqBase, destination: optional(200), items: z.array(rfqItem).max(300) }),
-  z.object({ form: z.literal("full"), ...rfqBase, destination: need("Enter the delivery destination.", 200), items: z.array(rfqItem).max(300, "Send lists over 300 lines as a file.") }),
-]);
+  items: z.array(z.object({
+    manufacturer: need("Enter the manufacturer.", 120),
+    part: need("Enter the model number.", 240),
+    quantity,
+    condition: z.enum(conditions).default(conditions[0]),
+    targetPrice: price,
+  })).min(1, "Add at least one item.").max(300, "Email us lists over 300 lines."),
+});
 
 export const inventorySchema = z.object({
   form: z.literal("inventory"),
   ...contact,
+  country: need("Enter your country.", 80),
   phone: need("Enter a phone number.", 40),
   website: optional(200),
   location: need("Enter where the stock is.", 200),

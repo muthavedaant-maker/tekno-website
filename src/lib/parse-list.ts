@@ -38,7 +38,7 @@ const isCount = (s: string) => /^\d{1,3}(,\d{3})+$|^\d+$/.test(s.trim());
 const digits = (s: string) => s.replace(/[^\d]/g, "");
 const blank = (): ParsedRow => ({ manufacturer: "", part: "", quantity: "", condition: "", price: "" });
 
-/** Reads "100 x RTX 5080", "RTX 5080 x 100" or a plain part number. */
+/** Reads "100 x ABC-123", "ABC-123 x 100" or a plain part number. */
 export function parseLine(line: string): ParsedRow {
   const s = line.trim().replace(/^[-*•]\s*/, "");
   const lead = s.match(/^(\d{1,3}(?:,\d{3})+|\d+)\s*(?:x|×|pcs\.?|units?|pieces)?\s+(?:of\s+)?(\D.*|\d.*[a-z].*)$/i);

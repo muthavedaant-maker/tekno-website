@@ -25,7 +25,8 @@ export function Footer() {
                 <a href={`mailto:${site.email}`} className="block text-lg font-semibold text-paper hover:underline underline-offset-4">{site.email}</a>
                 <a href={site.phoneHref} className="block text-lg font-semibold text-paper hover:underline underline-offset-4">{site.phone}</a>
               </p>
-              <p>{site.office[0]}<br />{site.office[1]}</p>
+              <p>{site.office}</p>
+              <p><span className="block font-semibold text-paper">Warehouse</span>{site.warehouse[0]}<br />{site.warehouse[1]}</p>
             </address>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/request-a-quote" className="btn btn-light">Request a Quote</Link>
@@ -47,7 +48,7 @@ export function Footer() {
         </div>
         <div className="mt-14 space-y-3 text-[0.92rem] leading-relaxed text-[#d9b9a6]">
           <p className="max-w-4xl">
-            Tekno Sales Corp is an independent distributor. Manufacturer names and logos are trademarks of their owners and appear only to identify products. Their use does not imply affiliation or authorization. Product pictures are illustrations.
+            Tekno Sales Corp is an independent distributor. Manufacturer names and logos are trademarks of their owners and appear only to identify products. Their use does not imply affiliation or authorization. Pictures are illustrations.
           </p>
           <p>© {new Date().getFullYear()} Tekno Sales Corp. All rights reserved.</p>
         </div>

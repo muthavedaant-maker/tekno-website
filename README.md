@@ -35,12 +35,12 @@ GitHub Pages has no server, so the forms check the entries, then prepare an emai
 | To change | Edit |
 | --- | --- |
 | Phone, email, addresses | `src/lib/site.ts` |
-| Categories, products, brands | `src/data/` |
+| Categories and brands | `src/data/` |
 | Solutions and industries | `src/data/services.ts` |
 | Colors and type | `src/app/globals.css` |
 | Policies | `src/app/{privacy,terms,returns}/page.tsx` |
 
-A new entry in `products.ts` or `brands.ts` gets its own page and sitemap entry.
+The site names categories, general product types and brands, never specific models or specifications. A new entry in `categories.ts` or `brands.ts` gets its own page and sitemap entry.
 
 ## How a submission works
 

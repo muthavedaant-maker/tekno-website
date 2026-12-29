@@ -2,12 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { BrandBanner } from "@/components/BrandBanner";
-import { QuickQuote } from "@/components/forms/QuickQuote";
-import { ProductShelf } from "@/components/ProductShelf";
+import { RfqForm } from "@/components/forms/RfqForm";
 import { Arrow, Floating, QuoteButton, Wave } from "@/components/ui";
 import { WorldMap } from "@/components/WorldMap";
 import { categories } from "@/data/categories";
-import { featured } from "@/data/products";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -22,7 +20,7 @@ const why = [
 ];
 
 const steps = [
-  { t: "Submit requirements", d: "Send part numbers, quantities and a destination. A rough list is fine.", y: "lg:mt-24" },
+  { t: "Submit requirements", d: "Send manufacturers, model numbers and quantities. A rough list is fine.", y: "lg:mt-24" },
   { t: "We source", d: "We ask supplier representatives directly about cost, stock and lead time.", y: "lg:mt-4" },
   { t: "Review your quote", d: "You see specifications, availability, price and estimated lead time.", y: "lg:mt-20" },
   { t: "Confirm and fulfill", d: "You approve, we complete the checks, then coordinate delivery.", y: "lg:mt-0" },
@@ -71,7 +69,7 @@ export default function Home() {
               <p className="mt-2 text-muted">{c.line}</p>
               <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
                 <Link href={`/products/${c.slug}`} className="tlink">Explore Products<span className="sr-only"> in {c.name}</span></Link>
-                <Link href={`/request-a-quote?product=${encodeURIComponent(c.name)}`} className="font-semibold text-muted hover:text-ember">Request Pricing<span className="sr-only"> for {c.name}</span></Link>
+                <Link href="/request-a-quote" className="font-semibold text-muted hover:text-ember">Request Pricing<span className="sr-only"> for {c.name}</span></Link>
               </p>
             </li>
           ))}
@@ -130,8 +128,6 @@ export default function Home() {
         <div className="mt-8"><WorldMap /></div>
       </section>
 
-      <div className="mt-24 lg:mt-32"><ProductShelf items={featured} /></div>
-
       <section aria-labelledby="sell-heading" className="wrap mt-24 grid items-center gap-10 lg:mt-32 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <Image src="/img/warehouse.webp" alt="Illustration of palletized cartons between warehouse racks" width={1600} height={1000} sizes="(min-width: 1024px) 48rem, 92vw" className="sweep-l aspect-[4/3] w-full object-cover" />
         <div>
@@ -147,14 +143,14 @@ export default function Home() {
         <div className="wrap relative grid gap-12 pt-28 pb-16 lg:grid-cols-[1fr_1.45fr] lg:gap-20 lg:pt-44 lg:pb-24">
           <div>
             <h2 id="quote-heading" className="h2 text-ox">Tell Us What You Need. We’ll Source It.</h2>
-            <p className="lead mt-5">One part number is enough to start. A representative will reply about pricing, availability and next steps.</p>
+            <p className="lead mt-5">One model number is enough to start. A representative will reply about pricing, availability and next steps.</p>
             <p className="mt-8 text-muted">Prefer to talk?</p>
             <p className="mt-1 text-2xl font-bold tracking-tight text-ox">
               <a href={site.phoneHref} className="hover:text-ember">{site.phone}</a><br />
               <a href={`mailto:${site.email}`} className="hover:text-ember">{site.email}</a>
             </p>
           </div>
-          <div className="relative"><QuickQuote /></div>
+          <div className="relative"><RfqForm compact /></div>
         </div>
       </section>
     </>

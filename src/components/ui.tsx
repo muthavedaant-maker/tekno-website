@@ -22,9 +22,9 @@ export function Arrow() {
   );
 }
 
-export function QuoteButton({ product, label = "Request a Quote", className = "btn-primary" }: { product?: string; label?: string; className?: string }) {
+export function QuoteButton({ brand, label = "Request a Quote", className = "btn-primary" }: { brand?: string; label?: string; className?: string }) {
   return (
-    <Link href={product ? `/request-a-quote?product=${encodeURIComponent(product)}` : "/request-a-quote"} className={`btn ${className}`}>
+    <Link href={brand ? `/request-a-quote?brand=${encodeURIComponent(brand)}` : "/request-a-quote"} className={`btn ${className}`}>
       {label}
     </Link>
   );

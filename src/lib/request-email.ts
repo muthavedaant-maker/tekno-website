@@ -3,11 +3,10 @@ import { site } from "./site.ts";
 export type RequestEmail = { href: string; body: string; long: boolean; files: string[] };
 
 const labels: Record<string, string> = {
-  name: "Name", company: "Company", email: "Email", phone: "Phone", whatsapp: "WhatsApp", website: "Website", country: "Country",
-  destination: "Delivery destination", location: "Stock location", neededBy: "Needed by", substitutes: "Substitutes acceptable",
-  currency: "Quote currency", customerType: "Customer type", endUse: "End user and use", notes: "Notes",
+  name: "Name", company: "Company", email: "Email", phone: "Phone", website: "Website", country: "Country",
+  location: "Stock location", notes: "Notes",
 };
-const itemLabels: Record<string, string> = { condition: "condition", targetPrice: "target unit price", askingPrice: "asking price per unit", warranty: "warranty", available: "available from" };
+const itemLabels: Record<string, string> = { condition: "condition", targetPrice: "target price per unit (USD)", askingPrice: "asking price per unit", warranty: "warranty", available: "available from" };
 
 // Some email apps cut off or ignore longer links.
 const MAX_LINK = 1900;
