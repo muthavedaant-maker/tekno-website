@@ -3,12 +3,12 @@ import { RfqForm } from "@/components/forms/RfqForm";
 import { CheckList, PageIntro } from "@/components/ui";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Request a quote", description: "Send part numbers, quantities and a destination, or upload your purchasing list. A Tekno representative replies with pricing, availability and lead time.", alternates: { canonical: "/request-a-quote" } };
+export const metadata: Metadata = { title: "Request a quote", description: "Send the manufacturer, model number, quantity and condition. A Tekno representative replies with pricing, availability and lead time.", alternates: { canonical: "/request-a-quote" } };
 
 export default function RequestQuote() {
   return (
     <>
-      <PageIntro title="Request a quote"><p>Type it, paste it or upload it. Only a few fields are required, and one part number is enough to start.</p></PageIntro>
+      <PageIntro title="Request a quote"><p>Tell us what you need and where to send the quote. One item is enough to start.</p></PageIntro>
       <div className="wrap grid gap-14 lg:grid-cols-[1.9fr_1fr] lg:gap-20">
         <RfqForm />
         <aside className="space-y-10 lg:sticky lg:top-28 lg:self-start">

@@ -9,7 +9,7 @@ const big = "block w-fit text-[clamp(1.6rem,3.6vw,2.8rem)] leading-tight font-bo
 export default function Contact() {
   return (
     <>
-      <PageIntro title="Speak with a representative"><p>Have a part number, quantity and destination handy if you can. If not, call anyway.</p></PageIntro>
+      <PageIntro title="Speak with a representative"><p>Have a model number and quantity handy if you can. If not, call anyway.</p></PageIntro>
       <section className="wrap grid gap-14 lg:grid-cols-[1.4fr_1fr] lg:gap-20">
         <div>
           <h2 className="text-lg text-muted">Sales</h2>
@@ -26,9 +26,8 @@ export default function Contact() {
           </ul>
         </div>
         <div className="grid content-start gap-10 rounded-[2.5rem] rounded-tr-[8rem] bg-sand p-8 sm:grid-cols-2 sm:p-12 lg:grid-cols-1">
-          {([["Office", site.office], ["Warehouse", site.warehouse]] as const).map(([t, a]) => (
-            <div key={t}><h2 className="h3 text-ox">{t}</h2><address className="mt-2 text-lg not-italic">{a[0]}<br />{a[1]}</address><a className="tlink mt-2 inline-block" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.join(", "))}`} rel="noopener">Open in Maps</a></div>
-          ))}
+          <div><h2 className="h3 text-ox">Office</h2><p className="mt-2 text-lg">{site.office}</p></div>
+          <div><h2 className="h3 text-ox">Warehouse</h2><address className="mt-2 text-lg not-italic">{site.warehouse[0]}<br />{site.warehouse[1]}</address><a className="tlink mt-2 inline-block" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.warehouse.join(", "))}`} rel="noopener">Open in Maps</a></div>
         </div>
       </section>
       <CallToAction title="Already know what you need?" text="Send the list and we will reply with pricing, availability and next steps." second={{ href: "/sell-to-us", label: "Sell to Us" }} />

@@ -26,8 +26,9 @@ const organization = {
   url: site.url,
   logo: `${site.url}/icon.svg`,
   email: site.email,
-  telephone: "+1-954-903-7811",
-  address: { "@type": "PostalAddress", streetAddress: "9370 Meridian Dr E", addressLocality: "Parkland", addressRegion: "FL", postalCode: "33076", addressCountry: "US" },
+  telephone: "+1-954-551-5389",
+  address: { "@type": "PostalAddress", addressLocality: "Parkland", addressRegion: "FL", addressCountry: "US" },
+  location: { "@type": "Place", name: "Warehouse", address: { "@type": "PostalAddress", streetAddress: "1915 N Orange Blossom Trl", addressLocality: "Orlando", addressRegion: "FL", postalCode: "32804", addressCountry: "US" } },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

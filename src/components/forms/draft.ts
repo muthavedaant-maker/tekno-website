@@ -1,37 +1,26 @@
-import { conditions, customerTypes } from "@/lib/schema";
+import { conditions } from "@/lib/schema";
 
 export type Row = { id: string; manufacturer: string; part: string; quantity: string; condition: string; targetPrice: string };
-export type Draft = {
-  name: string; company: string; email: string; country: string; destination: string;
-  phone: string; whatsapp: string; website: string; customerType: (typeof customerTypes)[number] | "";
-  endUse: string; neededBy: string; substitutes: string; currency: string; notes: string; items: Row[];
-};
+export type Draft = { name: string; company: string; email: string; phone: string; items: Row[] };
 
 let n = 0;
 export const newRow = (r: Partial<Row> = {}): Row => ({ manufacturer: "", part: "", quantity: "", condition: conditions[0], targetPrice: "", ...r, id: `r${n++}` });
-export const blankDraft = (): Draft => ({
-  name: "", company: "", email: "", country: "", destination: "", phone: "", whatsapp: "", website: "", customerType: "",
-  endUse: "", neededBy: "", substitutes: "", currency: "USD", notes: "", items: [newRow()],
-});
+export const blankDraft = (): Draft => ({ name: "", company: "", email: "", phone: "", items: [newRow()] });
 
-const KEY = "tekno-rfq-draft";
+const KEY = "tekno-rfq";
 
-/** Files cannot go into session storage. They stay in memory while the buyer moves between forms. */
-let carried: File[] = [];
-export const carriedFiles = () => carried;
-export const carryFiles = (f: File[]) => { carried = f; };
-
-export function readDraft(): Draft {
+/** Picks up what the buyer typed earlier in this tab, plus the brand they came from. */
+export function readDraft(from: string | null): Draft {
   const draft = blankDraft();
   try {
     const saved = JSON.parse(sessionStorage.getItem(KEY) ?? "null") as Partial<Draft> | null;
     if (saved) Object.assign(draft, saved, { items: (saved.items?.length ? saved.items : [{}]).map((r) => newRow(r)) });
   } catch {}
-  const asked = new URLSearchParams(window.location.search).get("product")?.slice(0, 200);
-  if (asked && !draft.items.some((r) => r.part === asked)) {
-    const empty = draft.items.findIndex((r) => !r.part);
-    if (empty >= 0) draft.items[empty] = { ...draft.items[empty], part: asked };
-    else draft.items.push(newRow({ part: asked }));
+  const brand = from?.slice(0, 120);
+  if (brand && !draft.items.some((r) => r.manufacturer === brand)) {
+    const empty = draft.items.findIndex((r) => !touched(r));
+    if (empty >= 0) draft.items[empty] = { ...draft.items[empty], manufacturer: brand };
+    else draft.items.push(newRow({ manufacturer: brand }));
   }
   return draft;
 }
@@ -43,9 +32,9 @@ export function writeDraft(d: Draft | null) {
   } catch {}
 }
 
-/** Drops untouched rows and internal ids before sending. */
-export const toPayload = (d: Draft, form: "short" | "full") => ({
-  ...d,
-  form,
-  items: d.items.filter((r) => r.part.trim() || r.quantity.trim() || r.manufacturer.trim() || r.targetPrice.trim()).map(({ id, ...r }) => (void id, r)),
-});
+const touched = (r: Row) => [r.manufacturer, r.part, r.quantity, r.targetPrice].some((v) => v.trim());
+
+/** Rows left blank are not sent, unless the whole form is blank. */
+export const sentRows = (d: Draft) => (d.items.some(touched) ? d.items.filter(touched) : d.items.slice(0, 1));
+
+export const toPayload = (d: Draft) => ({ ...d, form: "rfq", items: sentRows(d).map(({ id, ...r }) => (void id, r)) });

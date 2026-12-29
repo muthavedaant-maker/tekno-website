@@ -38,7 +38,7 @@ export default function About() {
         </div>
         <div>
           <h2 className="h3 text-ox">Where we work</h2>
-          <p className="mt-4 text-lg">Our office is in {site.office[1].split(",")[0]}, Florida, with a warehouse in Orlando. We currently serve the United States, India, Singapore and Taiwan.</p>
+          <p className="mt-4 text-lg">Our office is in Parkland, Florida, with a warehouse in Orlando. We currently serve the United States, India, Singapore and Taiwan.</p>
           <h2 className="h3 mt-10 text-ox">How we keep it right</h2>
           <p className="mt-4 text-lg">Read about our <Link href="/quality" className="tlink">quality procedures</Link> and <Link href="/compliance" className="tlink">trade compliance</Link>.</p>
         </div>

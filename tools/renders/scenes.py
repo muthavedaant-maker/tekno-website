@@ -210,7 +210,6 @@ def sc_aisle():
 
 C=(1400,1050);P=(1200,900)
 SC={'cat-ai':(sc_ai,*C),'cat-servers':(sc_server,*C),'cat-storage':(sc_storage,*C),'cat-networking':(sc_net,*C),'cat-components':(sc_comp,*C),'cat-consumer':(sc_consumer,*C),
-'p-hgx':(sc_ai,*P),'p-r760':(sc_r760,*P),'p-rtx5090':(sc_gpu,*P),'p-pm9a3':(sc_ssd,*P),'p-cx7':(sc_nic,*P),'p-hero13':(sc_cam,*P),'p-h200':(sc_h200,*P),
 'quality':(sc_tray,1600,1100),'warehouse':(sc_ware,2000,1250),'aisle':(sc_aisle,2200,1238),'hero':(sc_hero,2880,1620),'ribbon-a':(sc_ribbon_a,2600,1100),'ribbon-b':(sc_ribbon_b,2600,1040)}
 if __name__=='__main__':
     scale=float(sys.argv[1]); spp=int(sys.argv[2]); import time

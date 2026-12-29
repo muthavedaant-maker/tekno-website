@@ -22,7 +22,7 @@ export default function Industries() {
           </li>
         ))}
       </ul>
-      <CallToAction title="Have a list ready?" text="Paste it, upload it or type it. We will take it from there." />
+      <CallToAction title="Have a list ready?" text="Send it over and we will take it from there." />
     </>
   );
 }

@@ -4,9 +4,10 @@ export const site = {
   description:
     "U.S.-based independent technology distributor. Source enterprise hardware, AI infrastructure and consumer electronics through one representative.",
   email: "sales@teknoinc.com",
-  phone: "954-903-7811",
-  phoneHref: "tel:+19549037811",
-  office: ["9370 Meridian Dr E", "Parkland, FL 33076"],
+  phone: "954-551-5389",
+  phoneHref: "tel:+19545515389",
+  /** City only. Never publish a street address for the office. */
+  office: "Parkland, FL",
   warehouse: ["1915 N Orange Blossom Trl", "Orlando, FL 32804"],
   people: [
     { name: "Mahesh Mutha", phone: "954-551-5389", email: "maheshm@teknoinc.com" },
